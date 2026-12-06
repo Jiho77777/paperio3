@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#101726" />
+  <meta name="theme-color" content="#eef1ed" />
   <title>Paper io 3 — 대한민국 영토전</title>
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -17,8 +17,9 @@
     <section class="layout">
       <aside class="sidebar">
         <div class="eyebrow">대한민국 · 영토 확장전</div>
-        <h1>대한민국의 땅을<br/><span>더 넓게 지켜내세요.</span></h1>
-        <p class="intro">내 영토 밖으로 나가 궤적을 그리고 돌아오면, 둘러싼 땅을 차지합니다. 대한민국 지도 안에서 영역을 넓히고 라이벌의 궤적을 조심하세요.</p>
+        <h1>우리 땅을 넓히고<br/><span>도시를 차례로 확보해요.</span></h1>
+        <p class="intro">서울부터 시작해 인천까지! 부드럽게 경계를 그려 이어 붙이고, 현재 목표 도시를 내 영토로 만들어 보세요.</p>
+        <div class="stage-card"><div class="stage-line"><span>STAGE <b id="stageNumber">01</b></span><strong id="stageName">서울</strong><small>확보 진행</small></div><div class="stage-meter"><i id="stageFill"></i></div><div class="stage-caption"><span>목표 지역 점유율</span><b id="stagePercent">0%</b></div></div>
         <div class="stats">
           <div class="stat-card"><span class="stat-label">점유율</span><strong id="percent">4.0<span>%</span></strong><div class="meter"><i id="meterFill"></i></div></div>
           <div class="stat-card"><span class="stat-label">최고 기록</span><strong id="best">4.0<span>%</span></strong></div>
@@ -35,9 +36,9 @@
         <div class="arena" id="arena"><canvas id="game" aria-label="영토 점령 게임"></canvas>
           <div id="overlay" class="overlay"><div class="overlay-card"><div class="play-symbol">▶</div><div class="eyebrow">영토를 확장할 준비가 됐나요?</div><p>시작 버튼을 눌러 탐험하세요</p></div></div>
           <div class="arena-tag"><span class="tag-dot"></span> PLAYER 01</div>
-          <div class="minimap"><div class="mini-title">RADAR</div><canvas id="radar" width="120" height="80"></canvas></div>
+          <div id="stageNotice" class="stage-notice">서울 확보 · 다음 목표: 인천</div>
         </div>
-        <div class="arena-foot"><span><i class="legend-home"></i> 내 영토</span><span><i class="legend-trail"></i> 열린 궤적</span><span><i class="legend-rival"></i> 라이벌</span><span class="zoom">대한민국 지도</span></div>
+        <div class="arena-foot"><span><i class="legend-home"></i> 내 영토</span><span><i class="legend-trail"></i> 열린 궤적</span><span><i class="legend-rival"></i> 라이벌</span><span class="zoom">현재 목표 도시를 확보하세요</span></div>
       </section>
     </section>
     <footer><span>© 2026 PAPER IO 3</span><span>대한민국의 영토를 넓혀 보세요.</span></footer>

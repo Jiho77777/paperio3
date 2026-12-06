@@ -1,18 +1,17 @@
 # Paper io 3
 
-Paper io 3 is an original territory-capture arcade game set on a simplified map outline of South Korea. Draw a route beyond your claimed area, then return home to claim the enclosed land. Avoid the rival and your exposed trail.
+An original territory-capture arcade game set on a simplified map of South Korea. Claim Seoul first, then move on to Incheon.
 
 ## Play
 
-Open `index.html` in a modern browser and select **경기 시작**. Move with WASD or the arrow keys. On touch screens, swipe inside the arena. The game board follows a hand-drawn, simplified outline of South Korea; it is a game map, not a geographic reference.
+Open `index.html` in a modern browser. Move with WASD or the arrow keys; swipe inside the arena on touch screens. Draw beyond your area and return to connect the route. The outlined land is a stylized game map, not a geographic reference.
 
 ## Features
 
-- Smooth, frame-by-frame movement on desktop and mobile
-- Territory capture with flood-fill boundaries
-- Moving rival, radar, timer, score, and local best record
-- Optional sound effects
-- No build step or external JavaScript dependencies
+- Soft, rounded territory outlines and smooth movement
+- Two city stages: Seoul, then Incheon
+- A roaming rival, territory score, timer, and local best record
+- No build step or JavaScript packages required
 
 ## License
 
