@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#101726" />
+  <title>Paper io 3 — 대한민국 영토전</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Paper io 3 홈"><span class="brand-mark">P</span><span>PAPER <b>IO 3</b></span></a>
+      <div class="top-meta"><span class="live-dot"></span> 대한민국 영토전 <span class="divider">/</span> <span id="statusText">준비 완료</span></div>
+      <button class="icon-button" id="soundButton" title="소리 끄기" aria-label="소리 끄기">♫</button>
+    </header>
+    <section class="layout">
+      <aside class="sidebar">
+        <div class="eyebrow">대한민국 · 영토 확장전</div>
+        <h1>대한민국의 땅을<br/><span>더 넓게 지켜내세요.</span></h1>
+        <p class="intro">내 영토 밖으로 나가 궤적을 그리고 돌아오면, 둘러싼 땅을 차지합니다. 대한민국 지도 안에서 영역을 넓히고 라이벌의 궤적을 조심하세요.</p>
+        <div class="stats">
+          <div class="stat-card"><span class="stat-label">점유율</span><strong id="percent">4.0<span>%</span></strong><div class="meter"><i id="meterFill"></i></div></div>
+          <div class="stat-card"><span class="stat-label">최고 기록</span><strong id="best">4.0<span>%</span></strong></div>
+        </div>
+        <div class="controls-title">조작 방법</div>
+        <div class="control-row"><span class="keycap">W</span><span class="keycap">A</span><span class="keycap">S</span><span class="keycap">D</span><span class="keycap">/</span><span class="keycap wide">방향키</span><small>이동</small></div>
+        <div class="control-row"><span class="keycap wide">드래그</span><small>터치 조작</small></div>
+        <div class="tip"><span>✦</span><p><b>작게 시작하세요</b><br/>한 번에 큰 영토를 노리기보다 안전하게 조금씩 확장해 보세요.</p></div>
+        <button id="startButton" class="start-button"><span>경기 시작</span><span>→</span></button>
+        <p class="footnote">대한민국 지도에서 즐기는 독립 제작 게임</p>
+      </aside>
+      <section class="arena-wrap">
+        <div class="arena-head"><span><i></i> KOREA · TERRITORY FRONTIER</span><span class="arena-coordinate">대한민국 <b id="timer">00:00</b></span></div>
+        <div class="arena" id="arena"><canvas id="game" aria-label="영토 점령 게임"></canvas>
+          <div id="overlay" class="overlay"><div class="overlay-card"><div class="play-symbol">▶</div><div class="eyebrow">영토를 확장할 준비가 됐나요?</div><p>시작 버튼을 눌러 탐험하세요</p></div></div>
+          <div class="arena-tag"><span class="tag-dot"></span> PLAYER 01</div>
+          <div class="minimap"><div class="mini-title">RADAR</div><canvas id="radar" width="120" height="80"></canvas></div>
+        </div>
+        <div class="arena-foot"><span><i class="legend-home"></i> 내 영토</span><span><i class="legend-trail"></i> 열린 궤적</span><span><i class="legend-rival"></i> 라이벌</span><span class="zoom">대한민국 지도</span></div>
+      </section>
+    </section>
+    <footer><span>© 2026 PAPER IO 3</span><span>대한민국의 영토를 넓혀 보세요.</span></footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
