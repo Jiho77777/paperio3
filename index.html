@@ -7,6 +7,7 @@
   <title>Paper io 3 — 도시 영토 지도</title>
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="visual-fixes.css" />
+  <link rel="stylesheet" href="mobile-ui.css" />
 </head>
 <body>
   <main class="app-shell">
@@ -30,20 +31,24 @@
     <section id="gameScreen" class="game-screen" hidden>
       <div class="game-heading">
         <div><div class="kicker" id="stageKicker">STAGE 01 · CITY MAP</div><h1 id="cityTitle">서울</h1></div>
-        <div class="coverage"><span>확보한 영토</span><strong id="coverageText">0%</strong></div>
+        <div class="coverage"><span>내 영토</span><strong id="coverageText">0%</strong><div class="coverage-bar"><i id="coverageFill"></i></div><span class="opponent-chip" id="rivalStatus"><i></i>상대 활동 중</span><span class="kill-count">제압 <b id="rivalKills">0</b></span></div>
       </div>
       <div class="map-frame" id="arena">
         <canvas id="game" aria-label="도시 영토 지도"></canvas>
         <div class="map-label">도시 경계 지도</div>
         <div class="overview"><canvas id="miniMap" width="160" height="110" aria-label="전체 지도 개요"></canvas></div>
+        <div id="gameNotice" class="game-notice" aria-live="polite"></div>
         <div id="completePanel" class="complete-panel" hidden>
           <div class="complete-card"><div class="kicker">AREA COMPLETED</div><h2 id="completeTitle">서울 전체를 확보했어요.</h2><p id="completeCopy">다음 도시 지도가 열렸습니다.</p><button id="nextStageButton" class="primary-button">다음 스테이지 →</button></div>
         </div>
       </div>
       <div class="game-footer">
-        <div class="legend"><span><i class="land-key"></i>남은 구역</span><span><i class="home-key"></i>내 영토</span><span><i class="line-key"></i>이어지는 선</span></div>
-        <p>WASD / 방향키로 이동 · 선을 이어 내 영토로 돌아오세요</p>
+        <div class="legend"><span><i class="land-key"></i>남은 구역</span><span><i class="home-key"></i>내 영토</span><span><i class="enemy-key"></i>상대 영토</span><span><i class="line-key"></i>이어지는 선</span></div>
+        <p>WASD / 방향키 · 상대의 열린 선을 끊어 제압하세요</p>
       </div>
+      <nav class="mobile-controls" aria-label="이동 조작">
+        <span>이동</span><div class="dpad"><button type="button" data-direction="up" aria-label="위로">↑</button><button type="button" data-direction="left" aria-label="왼쪽">←</button><button type="button" data-direction="down" aria-label="아래로">↓</button><button type="button" data-direction="right" aria-label="오른쪽">→</button></div>
+      </nav>
       <div class="map-actions"><button class="text-button" id="leaveStageButton">← 스테이지 목록</button><span>바깥쪽이나 이미 확보한 구역으로 이동해도 괜찮아요.</span></div>
     </section>
   </main>

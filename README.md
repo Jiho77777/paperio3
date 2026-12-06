@@ -1,10 +1,12 @@
 # Paper io 3
 
-A calm map-based territory game. Choose from 20 South Korean map stages, capture every land area to open the next one, and challenge a roaming rival. The play area is five times wider and taller than the original stage board; the view follows the player and the small overview map shows the full region.
+A map-based territory game with 20 South Korean map stages. Choose a region, capture every land area, and open the next one. The play area is five times wider and taller than the original board; the camera follows the player while the overview map shows the full region.
 
 ## Play
 
-Open `index.html` in a modern browser. Choose an unlocked stage and move with WASD or the arrow keys. Swipe inside the map on touch screens. Draw a route beyond your territory and reconnect it to claim the enclosed area. You can enter unclaimed or rival territory, travel outside the region, and reach the edge of the play area without losing the stage.
+Open `index.html` in a modern browser. Choose an unlocked stage and move with WASD or the arrow keys. On mobile, use the direction pad or swipe the map. Draw a route beyond your territory and reconnect it to claim the enclosed area. You can leave the region, travel through rival territory, and pass the outer edge of the play area without losing the stage; the outer edge loops to the other side.
+
+Cut across the rival's exposed route or touch the rival to knock them out. The rival returns after a short pause. The rival can also break your exposed route, which clears that line without ending the stage.
 
 ## Maps and stages
 
