@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#f3f2ec" />
   <title>Paper io 3 — 도시 영토 지도</title>
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="visual-fixes.css" />
 </head>
 <body>
   <main class="app-shell">
@@ -21,7 +22,7 @@
         <h1>한 도시씩,<br/><span>내 색으로 채워 보세요.</span></h1>
         <p>스테이지를 골라 지도를 열고, 영토를 전부 차지하면 다음 도시가 열립니다. 지도 가장자리나 다른 구역을 지나가도 괜찮아요.</p>
       </div>
-      <div class="selection-heading"><span>도시 지도</span><small><b id="progressCount">1</b> / 10 스테이지 열림</small></div>
+      <div class="selection-heading"><span>지역 지도</span><small><b id="progressCount">1</b> / 20 스테이지 열림</small></div>
       <div id="stageGrid" class="stage-grid"></div>
       <footer><span>PAPER IO 3</span><span>차분하게 둘러보고, 천천히 이어 보세요.</span></footer>
     </section>
@@ -34,6 +35,7 @@
       <div class="map-frame" id="arena">
         <canvas id="game" aria-label="도시 영토 지도"></canvas>
         <div class="map-label">도시 경계 지도</div>
+        <div class="overview"><canvas id="miniMap" width="160" height="110" aria-label="전체 지도 개요"></canvas></div>
         <div id="completePanel" class="complete-panel" hidden>
           <div class="complete-card"><div class="kicker">AREA COMPLETED</div><h2 id="completeTitle">서울 전체를 확보했어요.</h2><p id="completeCopy">다음 도시 지도가 열렸습니다.</p><button id="nextStageButton" class="primary-button">다음 스테이지 →</button></div>
         </div>
@@ -45,6 +47,7 @@
       <div class="map-actions"><button class="text-button" id="leaveStageButton">← 스테이지 목록</button><span>바깥쪽이나 이미 확보한 구역으로 이동해도 괜찮아요.</span></div>
     </section>
   </main>
+  <script src="korea-regions.js"></script>
   <script src="game.js"></script>
 </body>
 </html>
