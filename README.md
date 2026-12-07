@@ -6,7 +6,7 @@ A map-based territory game with 20 South Korean map stages. Choose a region, cap
 
 Open `index.html` in a modern browser. Choose an unlocked stage and steer with WASD or the arrow keys. The player turns smoothly, so you can take curved routes. On mobile, use the virtual joystick for continuous steering, the direction pad for quick turns, or swipe the map.
 
-Each region keeps its detailed curved outline as a solid wall. Detached islands keep their real coastlines and can be reached by ferry with the island travel button or the F key. Draw a route outside your territory and reconnect it to claim the enclosed area. You can travel through rival territory. Cut across the rival's exposed route or touch the rival to knock them out; they return after a short pause. The rival can also break your exposed route, which clears that line without ending the stage.
+Each region keeps its detailed curved outline as a solid wall. Detached islands keep their real coastlines and can be reached by ferry with the island travel button or the F key. The upper-right minimap shows your position and captured land. Draw a route outside your territory and reconnect it to claim the enclosed area. You can travel through rival territory. Cut across the rival's exposed route or touch the rival to knock them out; they return after a short pause. The rival can also break your exposed route, which clears that line without ending the stage.
 
 ## Maps and stages
 

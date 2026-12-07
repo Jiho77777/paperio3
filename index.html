@@ -36,7 +36,7 @@
       <div class="map-frame" id="arena">
         <canvas id="game" aria-label="도시 영토 지도"></canvas>
         <div class="map-label">도시 경계 지도</div>
-        <div class="overview"><canvas id="miniMap" width="160" height="110" aria-label="전체 지도 개요"></canvas></div>
+        <div class="overview" aria-label="현재 위치와 점령 지도"><div class="overview-heading"><span>내 점령 지도</span><strong id="miniCoverage">0%</strong></div><canvas id="miniMap" width="160" height="100" aria-label="전체 지도와 현재 위치"></canvas><div class="mini-coverage-bar"><i id="miniCoverageFill"></i></div></div>
         <div id="gameNotice" class="game-notice" aria-live="polite"></div>
         <div id="completePanel" class="complete-panel" hidden>
           <div class="complete-card"><div class="kicker">AREA COMPLETED</div><h2 id="completeTitle">서울 전체를 확보했어요.</h2><p id="completeCopy">다음 도시 지도가 열렸습니다.</p><button id="nextStageButton" class="primary-button">다음 스테이지 →</button></div>
