@@ -21,7 +21,7 @@
       <div class="intro-block">
         <div class="kicker">CITIES IN KOREA</div>
         <h1>한 도시씩,<br/><span>내 색으로 채워 보세요.</span></h1>
-        <p>스테이지를 골라 지도를 열고, 영토를 전부 차지하면 다음 도시가 열립니다. 지도 가장자리나 다른 구역을 지나가도 괜찮아요.</p>
+        <p>스테이지를 골라 지도를 열고, 영토를 전부 차지하면 다음 도시가 열립니다. 지역 경계는 벽이고, 섬은 배로 이동할 수 있어요.</p>
       </div>
       <div class="selection-heading"><span>지역 지도</span><small><b id="progressCount">1</b> / 20 스테이지 열림</small></div>
       <div id="stageGrid" class="stage-grid"></div>
@@ -44,12 +44,12 @@
       </div>
       <div class="game-footer">
         <div class="legend"><span><i class="land-key"></i>남은 구역</span><span><i class="home-key"></i>내 영토</span><span><i class="enemy-key"></i>상대 영토</span><span><i class="line-key"></i>이어지는 선</span></div>
-        <p>WASD / 방향키 · 상대의 열린 선을 끊어 제압하세요</p>
+        <p>WASD / 방향키 · F 또는 배 버튼으로 섬 이동 · 상대의 선을 끊으세요</p>
       </div>
       <nav class="mobile-controls" aria-label="이동 조작">
         <div class="joystick-wrap"><span>곡선 이동</span><div id="joystick" class="joystick" aria-label="가상 조이스틱"><i id="joystickKnob"></i></div></div><div class="dpad"><button type="button" data-direction="up" aria-label="위로">↑</button><button type="button" data-direction="left" aria-label="왼쪽">←</button><button type="button" data-direction="down" aria-label="아래로">↓</button><button type="button" data-direction="right" aria-label="오른쪽">→</button></div>
       </nav>
-      <div class="map-actions"><button class="text-button" id="leaveStageButton">← 스테이지 목록</button><span>바깥쪽이나 이미 확보한 구역으로 이동해도 괜찮아요.</span></div>
+      <div class="map-actions"><button class="text-button" id="leaveStageButton">← 스테이지 목록</button><button class="ferry-button" id="ferryButton" type="button">배 타고 섬 이동</button><span>섬은 배로 이동할 수 있어요.</span></div>
     </section>
   </main>
   <script src="korea-regions.js"></script>
