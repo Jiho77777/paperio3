@@ -12,8 +12,67 @@
   function projectStage(stage){const names=stage.regions,parts=[];for(const name of names){const i=byName[name];if(i!==undefined)parts.push(...decodeRegion(i))}const lat=parts.flat(),mid=(Math.min(...lat.map(p=>p[1]))+Math.max(...lat.map(p=>p[1])))/2,cos=Math.cos(mid*Math.PI/180),xy=parts.map(r=>r.map(([x,y])=>[x*cos,-y]));let minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;for(const p of xy)for(const [x,y] of p){minX=Math.min(minX,x);minY=Math.min(minY,y);maxX=Math.max(maxX,x);maxY=Math.max(maxY,y)}const scale=Math.min(520/(maxX-minX),340/(maxY-minY)),ox=(W-(maxX-minX)*scale)/2-minX*scale,oy=(H-(maxY-minY)*scale)/2-minY*scale;return xy.map(r=>r.map(([x,y])=>[ox+x*scale,oy+y*scale]))}
   function smoothPath(points,camX,camY,s,round=.075){ctx.beginPath();for(let i=0;i<points.length;i++){const p=points[i],prev=points[(i+points.length-1)%points.length],next=points[(i+1)%points.length],ax=p[0]+(prev[0]-p[0])*round,ay=p[1]+(prev[1]-p[1])*round,bx=p[0]+(next[0]-p[0])*round,by=p[1]+(next[1]-p[1])*round;if(i===0)ctx.moveTo((ax-camX)*s,(ay-camY)*s);else ctx.lineTo((ax-camX)*s,(ay-camY)*s);ctx.quadraticCurveTo((p[0]-camX)*s,(p[1]-camY)*s,(bx-camX)*s,(by-camY)*s)}ctx.closePath()}
   function renderStages(){const host=$('#stageGrid');host.replaceChildren();$('#progressCount').textContent=String(Math.min(unlocked+1,cities.length));cities.forEach((city,i)=>{const open=i<=unlocked,done=i<unlocked,b=document.createElement('button');b.type='button';b.className=`stage-card${done?' done':''}${i===unlocked?' current':''}`;b.disabled=!open;const geo=projectStage(city),minX=Math.min(...geo.flatMap(p=>p.map(q=>q[0]))),maxX=Math.max(...geo.flatMap(p=>p.map(q=>q[0]))),minY=Math.min(...geo.flatMap(p=>p.map(q=>q[1]))),maxY=Math.max(...geo.flatMap(p=>p.map(q=>q[1]))),d=geo.map(p=>p.map((q,j)=>`${j?'L':'M'}${(10+(q[0]-minX)/(maxX-minX||1)*80).toFixed(1)},${(5+(q[1]-minY)/(maxY-minY||1)*52).toFixed(1)}`).join(' ')+' Z').join(' ');b.innerHTML=`<span class="card-top"><span>STAGE ${String(i+1).padStart(2,'0')}</span><span class="card-state">${done?'완료':open?'열림':'잠김'}</span></span><svg viewBox="0 0 100 62" aria-hidden="true"><path d="${d}"/></svg><strong>${city.name}</strong><small>${city.sub}</small>`;if(open)b.addEventListener('click',()=>openStage(i));host.appendChild(b)})}
-  function linkIslands(){const labels=new Int32Array(land.length);labels.fill(-1);const groups=[];for(let seed=0;seed<land.length;seed++){if(!land[seed]||labels[seed]>=0)continue;const id=groups.length,cells=[seed];labels[seed]=id;for(let h=0;h<cells.length;h++){const n=cells[h],x=n%W,y=(n/W)|0,near=[x? n-1:-1,x<W-1?n+1:-1,y?n-W:-1,y<H-1?n+W:-1];for(const q of near)if(q>=0&&land[q]&&labels[q]<0){labels[q]=id;cells.push(q)}}groups.push(cells)}if(groups.length<2)return[];let main=0;for(let i=1;i<groups.length;i++)if(groups[i].length>groups[main].length)main=i;const connected=new Uint8Array(land.length);for(const n of groups[main])connected[n]=1;const paths=[];const others=groups.map((cells,id)=>({cells,id})).filter(g=>g.id!==main).sort((a,b)=>b.cells.length-a.cells.length);for(const group of others){const parent=new Int32Array(land.length);parent.fill(-2);const q=group.cells.slice();for(const n of q)parent[n]=-1;let found=-1;for(let h=0;h<q.length&&found<0;h++){const n=q[h],x=n%W,y=(n/W)|0,near=[x?n-1:-1,x<W-1?n+1:-1,y?n-W:-1,y<H-1?n+W:-1];for(const v of near)if(v>=0){if(connected[v]){parent[v]=n;found=v;break}if(!land[v]&&parent[v]===-2){parent[v]=n;q.push(v)}}}if(found<0)continue;const route=[];for(let n=found;n>=0;n=parent[n]){route.push([n%W,Math.floor(n/W)]);if(parent[n]===-1)break}route.reverse();if(route.length<2)continue;paths.push(route);for(const [rx,ry] of route)for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)if(dx*dx+dy*dy<=5){const x=rx+dx,y=ry+dy;if(inside(x,y)){const n=idx(x,y);if(!land[n]){land[n]=1;landCount++}connected[n]=1}}}}return paths}
-  function drawBridges(cx,cy,s){ctx.lineCap='round';ctx.lineJoin='round';for(const path of bridges){ctx.beginPath();path.forEach(([px,py],i)=>i?ctx.lineTo((px+.5-cx)*s,(py+.5-cy)*s):ctx.moveTo((px+.5-cx)*s,(py+.5-cy)*s));ctx.strokeStyle='#d8e1d6';ctx.lineWidth=Math.max(4,s*5);ctx.stroke();ctx.strokeStyle='#9aa99d';ctx.lineWidth=Math.max(.7,s*.7);ctx.stroke()}}  function prepareStage(i){stageIndex=i;geometry=projectStage(cities[i]);const mask=document.createElement('canvas');mask.width=W;mask.height=H;const g=mask.getContext('2d');g.fillStyle='#fff';for(const p of geometry){g.beginPath();p.forEach(([x,y],j)=>j?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fill()}const pixels=g.getImageData(0,0,W,H).data;land.fill(0);grid.fill(EMPTY);landCount=0;for(let j=0;j<land.length;j++)if(pixels[j*4+3]>128){land[j]=1;landCount++}bridges=linkIslands();trail=[];trailVisual=[];rivalTrail=[];trailStart=null;rivalTrailStart=null;rivalAlive=true;rivalKills=0;$('#rivalKills').textContent='0';$('#rivalStatus').classList.remove('down');$('#rivalStatus').innerHTML='<i></i>상대 활동 중';const start=findInterior();player={x:start.x+.5,y:start.y+.5,heading:0,targetHeading:0,fromX:start.x+.5,fromY:start.y+.5};paintBase(HOME,start.x,start.y,11);const enemy=findFarthest(start);rival={x:enemy.x,y:enemy.y,dir:{x:1,y:0},next:{x:1,y:0},fromX:enemy.x,fromY:enemy.y};paintBase(RIVAL,enemy.x,enemy.y,9);$('#cityTitle').textContent=cities[i].name;$('#stageKicker').textContent=`STAGE ${String(i+1).padStart(2,'0')} · ${cities[i].sub}`;$('#coverageText').textContent=`${coverage()}%`;$('#coverageFill').style.width=`${coverage()}%`;$('#completePanel').hidden=true;running=true;lastFrame=0;lastDrawAt=0;accumulator=0;frameTicks=0;draw(1);requestAnimationFrame(frame)}
+  function linkIslands(){
+    const labels=new Int32Array(land.length);
+    labels.fill(-1);
+    const groups=[];
+    for(let seed=0;seed<land.length;seed++){
+      if(!land[seed]||labels[seed]>=0)continue;
+      const id=groups.length,cells=[seed];
+      labels[seed]=id;
+      for(let head=0;head<cells.length;head++){
+        const n=cells[head],x=n%W,y=(n/W)|0;
+        const near=[x?n-1:-1,x<W-1?n+1:-1,y?n-W:-1,y<H-1?n+W:-1];
+        for(const q of near){
+          if(q>=0&&land[q]&&labels[q]<0){labels[q]=id;cells.push(q)}
+        }
+      }
+      groups.push(cells);
+    }
+    if(groups.length<2)return[];
+    let main=0;
+    for(let i=1;i<groups.length;i++)if(groups[i].length>groups[main].length)main=i;
+    const connected=new Uint8Array(land.length);
+    for(const n of groups[main])connected[n]=1;
+    const paths=[];
+    const others=groups.map((cells,id)=>({cells,id})).filter(g=>g.id!==main).sort((a,b)=>b.cells.length-a.cells.length);
+    for(const group of others){
+      const parent=new Int32Array(land.length);
+      parent.fill(-2);
+      const queue=group.cells.slice();
+      for(const n of queue)parent[n]=-1;
+      let found=-1;
+      for(let head=0;head<queue.length&&found<0;head++){
+        const n=queue[head],x=n%W,y=(n/W)|0;
+        const near=[x?n-1:-1,x<W-1?n+1:-1,y?n-W:-1,y<H-1?n+W:-1];
+        for(const v of near){
+          if(v<0)continue;
+          if(connected[v]){parent[v]=n;found=v;break}
+          if(!land[v]&&parent[v]===-2){parent[v]=n;queue.push(v)}
+        }
+      }
+      if(found<0)continue;
+      const route=[];
+      for(let n=found;n>=0;n=parent[n]){
+        route.push([n%W,Math.floor(n/W)]);
+        if(parent[n]===-1)break;
+      }
+      route.reverse();
+      if(route.length<2)continue;
+      paths.push(route);
+      for(const [rx,ry] of route){
+        for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++){
+          if(dx*dx+dy*dy>5)continue;
+          const x=rx+dx,y=ry+dy;
+          if(!inside(x,y))continue;
+          const n=idx(x,y);
+          if(!land[n]){land[n]=1;landCount++}
+          connected[n]=1;
+        }
+      }
+    }
+    return paths;
+  }  function drawBridges(cx,cy,s){ctx.lineCap='round';ctx.lineJoin='round';for(const path of bridges){ctx.beginPath();path.forEach(([px,py],i)=>i?ctx.lineTo((px+.5-cx)*s,(py+.5-cy)*s):ctx.moveTo((px+.5-cx)*s,(py+.5-cy)*s));ctx.strokeStyle='#d8e1d6';ctx.lineWidth=Math.max(4,s*5);ctx.stroke();ctx.strokeStyle='#9aa99d';ctx.lineWidth=Math.max(.7,s*.7);ctx.stroke()}}  function prepareStage(i){stageIndex=i;geometry=projectStage(cities[i]);const mask=document.createElement('canvas');mask.width=W;mask.height=H;const g=mask.getContext('2d');g.fillStyle='#fff';for(const p of geometry){g.beginPath();p.forEach(([x,y],j)=>j?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fill()}const pixels=g.getImageData(0,0,W,H).data;land.fill(0);grid.fill(EMPTY);landCount=0;for(let j=0;j<land.length;j++)if(pixels[j*4+3]>128){land[j]=1;landCount++}bridges=linkIslands();trail=[];trailVisual=[];rivalTrail=[];trailStart=null;rivalTrailStart=null;rivalAlive=true;rivalKills=0;$('#rivalKills').textContent='0';$('#rivalStatus').classList.remove('down');$('#rivalStatus').innerHTML='<i></i>상대 활동 중';const start=findInterior();player={x:start.x+.5,y:start.y+.5,heading:0,targetHeading:0,fromX:start.x+.5,fromY:start.y+.5};paintBase(HOME,start.x,start.y,11);const enemy=findFarthest(start);rival={x:enemy.x,y:enemy.y,dir:{x:1,y:0},next:{x:1,y:0},fromX:enemy.x,fromY:enemy.y};paintBase(RIVAL,enemy.x,enemy.y,9);$('#cityTitle').textContent=cities[i].name;$('#stageKicker').textContent=`STAGE ${String(i+1).padStart(2,'0')} · ${cities[i].sub}`;$('#coverageText').textContent=`${coverage()}%`;$('#coverageFill').style.width=`${coverage()}%`;$('#completePanel').hidden=true;running=true;lastFrame=0;lastDrawAt=0;accumulator=0;frameTicks=0;draw(1);requestAnimationFrame(frame)}
   function findInterior(){let best=null,dist=Infinity;for(let y=0;y<H;y+=2)for(let x=0;x<W;x+=2)if(land[idx(x,y)]){const d=(x-W/2)**2+(y-H/2)**2;if(d<dist){best={x,y};dist=d}}if(best)return best;return{x:Math.floor(W/2),y:Math.floor(H/2)}}
   function findFarthest(start){let best={x:start.x,y:start.y},dist=-1;for(let y=0;y<H;y+=3)for(let x=0;x<W;x+=3)if(land[idx(x,y)]&&grid[idx(x,y)]!==HOME){const d=(x-start.x)**2+(y-start.y)**2;if(d>dist){best={x,y};dist=d}}return best}
   function paintBase(owner,cx,cy,r){for(let y=Math.max(0,cy-r);y<=Math.min(H-1,cy+r);y++)for(let x=Math.max(0,cx-r);x<=Math.min(W-1,cx+r);x++)if(land[idx(x,y)]&&(x-cx)**2+(y-cy)**2<=r*r)grid[idx(x,y)]=owner}
@@ -42,3 +101,4 @@
   function resize(){if($('#gameScreen').hidden)return;const r=arena.getBoundingClientRect(),d=devicePixelRatio||1;canvas.width=r.width*d;canvas.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);draw(1);drawMiniMap()}
   $('#nextStageButton').type='button';$('#nextStageButton').addEventListener('click',()=>{if(stageIndex===cities.length-1)menu();else{unlocked=Math.max(unlocked,stageIndex+1);localStorage.setItem('paper-io-3-unlocked',String(unlocked));prepareStage(stageIndex+1)}});$('#leaveStageButton').addEventListener('click',menu);$('#menuButton').addEventListener('click',menu);$('#brandHome').addEventListener('click',e=>{e.preventDefault();menu()});window.addEventListener('keydown',e=>{const d={ArrowUp:[0,-1],w:[0,-1],ArrowDown:[0,1],s:[0,1],ArrowLeft:[-1,0],a:[-1,0],ArrowRight:[1,0],d:[1,0]}[e.key]||{ArrowUp:[0,-1],w:[0,-1],ArrowDown:[0,1],s:[0,1],ArrowLeft:[-1,0],a:[-1,0],ArrowRight:[1,0],d:[1,0]}[e.key.toLowerCase()];if(d&&!$('#gameScreen').hidden){e.preventDefault();setHeading(d[0],d[1])}});arena.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;arena._swipe={x:e.clientX,y:e.clientY};arena.setPointerCapture(e.pointerId)});arena.addEventListener('pointerup',e=>{const p=arena._swipe;if(!p)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;if(Math.hypot(dx,dy)>8)setHeading(dx,dy);arena._swipe=null});document.querySelectorAll('.mobile-controls button').forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault();const dirs={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]},d=dirs[b.dataset.direction];setHeading(d[0],d[1])}));const joystick=$('#joystick'),knob=$('#joystickKnob');let joyPointer=null;function steer(e){const r=joystick.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),len=Math.hypot(dx,dy),max=r.width*.34,k=len>max?max/len:1,x=dx*k,y=dy*k;knob.style.transform=`translate(${x}px,${y}px)`;if(len>4)setHeading(dx,dy)}joystick.addEventListener('pointerdown',e=>{joyPointer=e.pointerId;joystick.setPointerCapture(e.pointerId);steer(e)});joystick.addEventListener('pointermove',e=>{if(e.pointerId===joyPointer)steer(e)});joystick.addEventListener('pointerup',e=>{if(e.pointerId===joyPointer){joyPointer=null;knob.style.transform='translate(0,0)'}});joystick.addEventListener('pointercancel',()=>{joyPointer=null;knob.style.transform='translate(0,0)'});window.addEventListener('resize',resize);renderStages();
 })();
+
